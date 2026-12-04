@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كلية دبلوم التمريض - المنصة التفاعلية الشاملة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'sans-serif'],
+            mono: ['"Inter"', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a'
+            },
+            coral: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: #e2e8f0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Smooth accordion and panel transitions */
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.25s ease;
+    }
+
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .ltr-term {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Inter', sans-serif;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Top Navigation & Brand Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/90 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v4m-2-2h4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 truncate">
+                كلية دبلوم التمريض — المنصة التفاعلية الشاملة
+              </h1>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+                الجزء الأول • تفاعلي وسريع
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5 truncate">
+              مرجع سريري وأكاديمي متكامل لطلبة الدبلوم • إعداد وتنفيذ: م. محمد ابو خليل
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Actions & Progress -->
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200/80 text-xs">
+            <span class="text-slate-600 font-medium">إنجاز القوائم:</span>
+            <span id="overall-progress-label" class="font-bold text-brand-700 ltr-term">0%</span>
+            <div class="w-16 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="overall-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <button
+            id="btn-reset-checks"
+            type="button"
+            class="p-2.5 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-coral-700 hover:bg-coral-50 border border-slate-200 transition cursor-pointer"
+            title="إعادة ضبط القوائم التفاعلية"
+          >
+            إعادة الضبط
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Navigation Tabs + Instant Search -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 pt-1 border-t border-slate-100">
+        <!-- Tabs -->
+        <nav id="course-tabs" aria-label="المساقات الدراسية" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+          <button
+            data-course="all"
+            type="button"
+            class="course-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-brand-700 text-white shadow-xs"
+          >
+            جميع المساقات (4)
+          </button>
+          <button
+            data-course="foundations"
+            type="button"
+            class="course-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+          >
+            1. أساسيات التمريض
+          </button>
+          <button
+            data-course="anatomy"
+            type="button"
+            class="course-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+          >
+            2. التشريح ووظائف الأعضاء
+          </button>
+          <button
+            data-course="terminology"
+            type="button"
+            class="course-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+          >
+            3. المصطلحات الطبية
+          </button>
+          <button
+            data-course="nutrition"
+            type="button"
+            class="course-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200/80"
+          >
+            4. التغذية والصحة النفسية
+          </button>
+        </nav>
+
+        <!-- Instant Search Input -->
+        <div class="relative w-full lg:w-80 shrink-0">
+          <input
+            id="global-search"
+            type="search"
+            placeholder="ابحث فوراً (مثلاً: ADPIE، الكبد، cardi/o، NPO)..."
+            aria-label="بحث سريع في المحتوى والمصطلحات"
+            class="w-full pr-9 pl-8 py-2 text-xs sm:text-sm bg-slate-50 focus:bg-white border border-slate-200 focus:border-brand-600 rounded-xl outline-none transition"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <button
+            id="clear-search"
+            type="button"
+            class="hidden left-2.5 top-1/2 -translate-y-1/2 absolute text-slate-400 hover:text-slate-700 text-xs font-bold px-1 cursor-pointer"
+            aria-label="مسح البحث"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Notification Banner (replaces alerts cleanly) -->
+  <div id="status-toast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-2xl shadow-lg border border-slate-700/80 items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-brand-400 shrink-0"></span>
+    <span id="status-toast-msg"></span>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+
+    <!-- Hero Summary Strip -->
+    <section class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-xs">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-2.5">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-coral-700 bg-coral-50 border border-coral-200/80 px-3 py-1 rounded-full">
+            <span>تصميم تعليمي حديث • سرعة فائقة • جاهز للمذاكرة والتطبيق السريري</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 leading-snug">
+            بوابتك العملية والمنهجية لإتقان مساقات دبلوم التمريض الأربعة
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            تجمع هذه المنصة بين الدقة الأكاديمية والوضوح التمريضي المباشر؛ مع بطاقات قابلة للطي، جداول مقارنة ومصطلحات قابلة للتصفية الفورية، قوائم تحقق سريرية تفاعلية، واختبارات ذاتية سريعة لقياس استيعابك في كل مساق.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-brand-50/80 border border-brand-100 p-3.5">
+            <div class="text-xl sm:text-2xl font-bold text-brand-800 ltr-term">4</div>
+            <div class="text-xs font-semibold text-brand-700 mt-0.5">مساقات تأسيسية كاملة</div>
+          </div>
+          <div class="rounded-2xl bg-coral-50/80 border border-coral-100 p-3.5">
+            <div class="text-xl sm:text-2xl font-bold text-coral-700 ltr-term">6</div>
+            <div class="text-xs font-semibold text-coral-700 mt-0.5">أعضاء حيوية + بروتوكول دم</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+            <div class="text-xl sm:text-2xl font-bold text-slate-800 ltr-term">30+</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">مقطعاً ومصطلحاً طبياً</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-3.5">
+            <div class="text-xl sm:text-2xl font-bold text-slate-800 ltr-term">ADPIE</div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">منهجية سريرية وتغذوية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="no-results-box" class="hidden bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto text-xl font-bold">؟</div>
+      <h3 class="text-lg font-bold text-slate-800">لم يتم العثور على نتائج مطابقة لبحثك</h3>
+      <p class="text-sm text-slate-500 max-w-md mx-auto">جرّب البحث بكلمة مفتاحية أخرى مثل: <span class="font-semibold text-slate-700">القلب</span>، <span class="font-semibold text-slate-700">ADPIE</span>، <span class="font-semibold text-slate-700">نقل الدم</span>، <span class="font-semibold text-slate-700">-itis</span>، أو <span class="font-semibold text-slate-700">الصيام</span>.</p>
+      <button id="reset-search-btn" type="button" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs sm:text-sm font-semibold hover:bg-brand-800 transition cursor-pointer">
+        إظهار كافة المحتويات
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- COURSE 1: أساسيات التمريض (الجزء الأول) -->
+    <!-- =================================================================== -->
+    <section id="course-foundations" data-course-section="foundations" class="searchable-block space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">المساق الأول • <span class="ltr-term">NURSING FOUNDATIONS I</span></span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">أساسيات التمريض (الجزء الأول)</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">العلاقة العلاجية، العملية التمريضية، الصحة والمرض، والتوازن والتكيف</p>
+      </div>
+
+      <!-- 1.1 Nurse-Client Relationship -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">1. العلاقة العلاجية بين الممرض والمريض <span class="text-sm font-semibold text-brand-700 ltr-term">(The Nurse-Client Relationship)</span></h3>
+            <p class="text-sm text-slate-600 mt-1">علاقة مهنية علاجية هادفة ومحددة بزمن، تركز على مصلحة المريض وبناء الثقة ضمن حدود أخلاقية وقانونية واضحة.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">تواصل علاجي وحدود مهنية</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-brand-700 bg-brand-100/80 px-2.5 py-0.5 rounded-full">المرحلة 1</span>
+              <span class="text-xs text-slate-500 ltr-term font-medium">Orientation</span>
+            </div>
+            <h4 class="font-bold text-slate-900">التعارف والتمهيد وبناء الثقة</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              تبدأ عند أول لقاء؛ يعرّف الممرض نفسه وصفته الوظيفية، يوضح أهداف الرعاية ومدتها المتوقعة، يضمن السرية والخصوصية، ويؤسس علاقة قائمة على الاحترام والطمأنينة.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-coral-700 bg-coral-100/80 px-2.5 py-0.5 rounded-full">المرحلة 2</span>
+              <span class="text-xs text-slate-500 ltr-term font-medium">Working</span>
+            </div>
+            <h4 class="font-bold text-slate-900">مرحلة العمل والتدخل العلاجي</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              جوهر العلاقة؛ يستمع الممرض بفعالية (<span class="ltr-term">Active Listening</span>)، يستكشف مخاوف المريض ومشاعره، ينفذ الخطة التمريضية، ويدعم المريض لتبني سلوكيات صحية وتعزيز استقلاله.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-700 bg-slate-200/80 px-2.5 py-0.5 rounded-full">المرحلة 3</span>
+              <span class="text-xs text-slate-500 ltr-term font-medium">Termination</span>
+            </div>
+            <h4 class="font-bold text-slate-900">مرحلة الإنهاء والتهيئة للخروج</h4>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              تحدث عند تحسن الحالة، الخروج من المستشفى، أو انتهاء فترة الرعاية؛ يتم فيها مراجعة الإنجازات الصحية، مناقشة مشاعر الفراق أو القلق، وتقديم تعليمات المتابعة المنزلية بوضوح.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+          <div class="rounded-2xl border border-brand-200/80 bg-brand-50/40 p-4">
+            <h4 class="font-bold text-brand-900 text-sm mb-2">حدود العلاقة المهنية وبناء الثقة</h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pr-5">
+              <li>الحفاظ على حدود واضحة تفصل العلاقة العلاجية عن الصداقة الشخصية أو المنفعة المتبادلة.</li>
+              <li>الصدق والاتساق بين الأقوال والأفعال لتعزيز ثقة المريض (<span class="ltr-term">Trust</span>).</li>
+              <li>استخدام مهارات التواصل العلاجي (الأسئلة المفتوحة، تلخيص كلام المريض، الصمت العلاجي الهادف) وتجنب الأحكام أو التقليل من مشاعر المريض.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Checklist: Therapeutic Communication -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4" data-checklist-group="foundations-rel">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-bold text-slate-900 text-sm">قائمة تحقق سريعة: ممارسة التواصل العلاجي</h4>
+              <span class="checklist-counter text-xs font-bold text-brand-700 ltr-term">0/3</span>
+            </div>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <label class="flex items-start gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                <input type="checkbox" class="nurse-check mt-1 w-4 h-4 accent-brand-700 rounded cursor-pointer" />
+                <span>تقديم نفسي للمريض بوضوح وشرح الإجراء قبل البدء به.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                <input type="checkbox" class="nurse-check mt-1 w-4 h-4 accent-brand-700 rounded cursor-pointer" />
+                <span>توفير بيئة هادئة وخاصة تحترم كرامة المريض وخصوصيته.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                <input type="checkbox" class="nurse-check mt-1 w-4 h-4 accent-brand-700 rounded cursor-pointer" />
+                <span>الاستماع دون مقاطعة والالتزام بالحدود المهنية والسرية الطبية.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 Nursing Process (ADPIE) -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">2. العملية التمريضية <span class="text-sm font-semibold text-brand-700 ltr-term">(Nursing Process - ADPIE)</span></h3>
+          <p class="text-sm text-slate-600 mt-1">إطار عمل منهجي ديناميكي يعتمد على التفكير الناقد لتقديم رعاية تمريضية فردية ومستمرة.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60">
+            <div class="text-xs font-bold text-brand-700 ltr-term">A • Assessment</div>
+            <h4 class="font-bold text-slate-900 text-sm mt-1">التقييم</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">جمع البيانات الذاتية (<span class="ltr-term">Subjective</span>: كالألم والغثيان) والموضوعية (<span class="ltr-term">Objective</span>: كالعلامات الحيوية والفحوصات) والتحقق من دقتها.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60">
+            <div class="text-xs font-bold text-brand-700 ltr-term">D • Diagnosis</div>
+            <h4 class="font-bold text-slate-900 text-sm mt-1">التشخيص التمريضي</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">تحليل البيانات لتحديد استجابة الإنسان للمشكلات الصحية، وصياغتها بدقة وفق معايير <span class="ltr-term">NANDA</span>.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60">
+            <div class="text-xs font-bold text-brand-700 ltr-term">P • Planning</div>
+            <h4 class="font-bold text-slate-900 text-sm mt-1">التخطيط</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">ترتيب الأولويات (مثل <span class="ltr-term">ABC</span> وهرم ماسلو) وصياغة أهداف قابلة للقياس ومحددة بزمن (<span class="ltr-term">SMART Goals</span>) مع المريض.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60">
+            <div class="text-xs font-bold text-brand-700 ltr-term">I • Implementation</div>
+            <h4 class="font-bold text-slate-900 text-sm mt-1">التنفيذ</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">تطبيق التدخلات التمريضية المستقلة والمعتمدة والتعاونية بأمان وتوثيق الاستجابة بدقة.</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 p-3.5 bg-slate-50/60">
+            <div class="text-xs font-bold text-brand-700 ltr-term">E • Evaluation</div>
+            <h4 class="font-bold text-slate-900 text-sm mt-1">التقييم</h4>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">مقارنة حالة المريض الفعلية بالأهداف المتوقعة؛ وتحديد هل تحقق الهدف كلياً أو جزئياً أو لم يتحقق لتعديل الخطة.</p>
+          </div>
+        </div>
+
+        <!-- Comparison Table: Nursing vs Medical Diagnosis -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-4 font-bold">وجه المقارنة</th>
+                <th class="py-3 px-4 font-bold bg-brand-800">التشخيص التمريضي (<span class="ltr-term">Nursing Diagnosis</span>)</th>
+                <th class="py-3 px-4 font-bold">التشخيص الطبي (<span class="ltr-term">Medical Diagnosis</span>)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-semibold text-slate-800">المحور الأساسي</td>
+                <td class="py-3 px-4 text-slate-700">يركز على <strong>استجابة المريض</strong> الجسدية والنفسية والاجتماعية للحالة الصحية أو المرضية.</td>
+                <td class="py-3 px-4 text-slate-700">يركز على <strong>المرض أو الخلل العضوي/الباثولوجي</strong> المحدد الذي يعاني منه المريض.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-semibold text-slate-800">الثبات والتغير</td>
+                <td class="py-3 px-4 text-slate-700">يتغير بسرعة بتغير استجابة المريض وحالته اليومية أو خلال المناوبة.</td>
+                <td class="py-3 px-4 text-slate-700">يبقى ثابتاً طوال فترة وجود الحالة المرضية (مثل: داء السكري من النمط الثاني).</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-semibold text-slate-800">نطاق التدخل</td>
+                <td class="py-3 px-4 text-slate-700">يوجّه الرعاية التمريضية المستقلة والتعاونية والوقاية وتثقيف المريض.</td>
+                <td class="py-3 px-4 text-slate-700">يوجّه العلاج الدوائي، الجراحي، أو الإجراءات التشخيصية الطبية.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-3 px-4 font-semibold text-slate-800">مثال تطبيقي</td>
+                <td class="py-3 px-4 text-slate-700">عدم فعالية نمط التنفس مرتبط بالألم الجراحي وضعف التوسع الصدري.</td>
+                <td class="py-3 px-4 text-slate-700">التهاب رئوي حاد (<span class="ltr-term">Acute Pneumonia</span>) أو فشل قلبي احتقاني.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.3 Health-Illness Continuum & 1.4 Homeostasis, Adaptation & Stress -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 1.3 Health-Illness -->
+        <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">3. الصحة والمرض ومستويات الوقاية <span class="text-xs font-semibold text-brand-700 ltr-term">(Health-Illness Continuum)</span></h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            الصحة والمرض يمثلان متصلًا ديناميكياً تتأثر فيه حالة الفرد بعوامل وراثية، بيئية، سلوكية، اقتصادية، ونفسية واجتماعية. يهدف التمريض إلى نقل المريض نحو أعلى مستوى ممكن من العافية (<span class="ltr-term">High-Level Wellness</span>).
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-brand-50/70 border border-brand-200/70">
+              <div class="font-bold text-brand-900 text-sm">الوقاية الأولية (<span class="ltr-term">Primary Prevention</span>)</div>
+              <p class="text-xs text-slate-700 mt-1">منع حدوث المرض قبل وقوعه لدى الأصحاء؛ مثل التطعيمات، التوعية الغذائية، والسلامة المهنية.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-coral-50/70 border border-coral-200/70">
+              <div class="font-bold text-coral-900 text-sm">الوقاية الثانوية (<span class="ltr-term">Secondary Prevention</span>)</div>
+              <p class="text-xs text-slate-700 mt-1">الاكتشاف المبكر للمرض والتدخل السريع للحد من تطوره؛ مثل فحص الضغط والسكري الدوري والفحوصات المبكرة.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-100/80 border border-slate-200">
+              <div class="font-bold text-slate-900 text-sm">الوقاية الثالثية (<span class="ltr-term">Tertiary Prevention</span>)</div>
+              <p class="text-xs text-slate-700 mt-1">منع المضاعفات أو العجز الإضافي وإعادة التأهيل بعد المرض؛ مثل العلاج التأهيلي بعد السكتة الدماغية والعناية بالقدم السكرية.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1.4 Homeostasis, Adaptation & Stress -->
+        <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+          <h3 class="text-lg font-bold text-slate-900">4. التوازن الداخلي والتكيف والإجهاد <span class="text-xs font-semibold text-brand-700 ltr-term">(Homeostasis, Adaptation &amp; Stress)</span></h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <strong>التوازن الداخلي (<span class="ltr-term">Homeostasis</span>):</strong> قدرة الجسم على الحفاظ على ثبات بيئته الداخلية (الحرارة، حموضة الدم، السكر، السوائل والكهارل) عبر آليات التغذية الراجعة. عند تعرض الجسم لمثير إجهاد (<span class="ltr-term">Stressor</span>) يمر بمتلازمة التكيف العام (<span class="ltr-term">GAS</span>):
+          </p>
+
+          <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal pr-5">
+            <li><strong>مرحلة الإنذار (<span class="ltr-term">Alarm Stage</span>):</strong> استجابة الكر أو الفر (<span class="ltr-term">Fight-or-Flight</span>)؛ ارتفاع الأدرينالين والكورتيزول، تسارع النبض والتنفس، وارتفاع سكر الدم.</li>
+            <li><strong>مرحلة المقاومة (<span class="ltr-term">Resistance Stage</span>):</strong> محاولة الجسم التكيف وإعادة الاستقرار مع استمرار تأثير المثير.</li>
+            <li><strong>مرحلة الإنهاك (<span class="ltr-term">Exhaustion Stage</span>):</strong> استنزاف مخزون التكيف عند استمرار الإجهاد طويلاً دون تعافٍ، مما يزيد القابلية للمرض أو المضاعفات.</li>
+          </ol>
+
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+            <strong class="text-slate-900">استراتيجيات التكيف الفعال (<span class="ltr-term">Effective Coping</span>):</strong> تقنيات التنفس والاسترخاء، طلب الدعم الاجتماعي والأسري، تنظيم الوقت والنوم، وتفكيك المشكلات إلى خطوات عملية.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COURSE 2: علم التشريح ووظائف الأعضاء -->
+    <!-- =================================================================== -->
+    <section id="course-anatomy" data-course-section="anatomy" class="searchable-block space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">المساق الثاني • <span class="ltr-term">ANATOMY &amp; PHYSIOLOGY (DIPLOMA)</span></span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">علم التشريح ووظائف الأعضاء</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">الأعضاء الحيوية، الفروقات التعليمية بين التمريض والطب، وفصائل ونقل الدم</p>
+      </div>
+
+      <!-- 2.1 Nursing vs Medical Education Banner -->
+      <div class="searchable-card bg-gradient-to-l from-brand-50 via-white to-coral-50/50 rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">الفروقات التعليمية بين التمريض والطب في دراسة التشريح والوظائف</h3>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-white text-slate-800 border border-slate-200 shadow-2xs">منظور دبلوم التمريض التطبيقي</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="bg-white/90 rounded-2xl border border-slate-200 p-4 space-y-1.5">
+            <div class="font-bold text-slate-800">تركيز التعليم الطبي (<span class="ltr-term">Medical Focus</span>)</div>
+            <p class="text-slate-600 leading-relaxed">
+              يركز بشكل أعمق على التفاصيل المجهرية والجراحية الدقيقة، وآليات حدوث المرض (<span class="ltr-term">Pathophysiology</span>) للوصول إلى التشخيص الطبي الدقيق ووصف العلاج الدوائي أو التدخل الجراحي.
+            </p>
+          </div>
+          <div class="bg-white/90 rounded-2xl border border-brand-200 p-4 space-y-1.5">
+            <div class="font-bold text-brand-800">تركيز تعليم التمريض (<span class="ltr-term">Nursing Focus</span>)</div>
+            <p class="text-slate-600 leading-relaxed">
+              يركز على <strong>التشريح السطحي والسريري</strong> (مواقع النبض، التسمع، الحقن، القسطرة)، وربط عمل العضو بـ<strong>العلامات الحيوية واستجابة المريض</strong>، والمراقبة المستمرة، والرعاية الشاملة، والوقاية المبكرة من المضاعفات.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Six Key Organs Accordion Cards -->
+      <div class="searchable-card space-y-3" id="organs-accordion">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900">الأعضاء الحيوية الستة: الموقع، المجاورات، الآلية، وأثر التوقف أو القصور</h3>
+          <button id="toggle-all-organs" type="button" class="text-xs font-semibold text-brand-700 hover:text-brand-900 bg-brand-50 px-3 py-1.5 rounded-xl border border-brand-200 transition cursor-pointer">
+            فتح / طي جميع الأعضاء
+          </button>
+        </div>
+
+        <!-- Organ 1: Heart -->
+        <div class="accordion-item searchable-item bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-open="true">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-coral-50 text-coral-600 border border-coral-200 flex items-center justify-center font-bold text-sm shrink-0">01</span>
+              <div>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">القلب <span class="text-brand-700 font-semibold ltr-term">(The Heart)</span></span>
+                <p class="text-xs text-slate-500">مضخة عضلية رباعية الحجرات في المنصف الصدري</p>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 border-t border-slate-100 pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">الموقع والمجاورات التشريحية</div>
+                <p class="text-slate-700 leading-relaxed">يقع في التجويف الصدري داخل المنصف (<span class="ltr-term">Mediastinum</span>) خلف عظم القص، ويميل ثلثاه نحو اليسار. تقع الرئتان على جانبيه، والحجاب الحاجز أسفله، والأوعية الكبرى والعمود الفقري خلفه؛ وتقع قمته (<span class="ltr-term">Apex</span>) عند الحيز الوربي الخامس الأيسر.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">آلية العمل والوظيفة</div>
+                <p class="text-slate-700 leading-relaxed">يستقبل الجانب الأيمن الدم غير المؤكسج ويضخه للرئتين (الدورة الرئوية)، ويستقبل الأيسر الدم المؤكسج ويضخه للجسم عبر الأبهر (الدورة الجهازية) عبر صمامات تمنع الارتجاع، وتقوده العقدة الجيبية الأذينية (<span class="ltr-term">SA Node</span>).</p>
+              </div>
+              <div class="md:col-span-2 p-3.5 rounded-xl bg-coral-50/70 border border-coral-200/80">
+                <div class="font-bold text-coral-800 mb-1">ماذا يحدث عند توقفه أو قصوره؟ وما الذي يراقبه الممرض؟</div>
+                <p class="text-slate-800 leading-relaxed">توقف القلب (<span class="ltr-term">Cardiac Arrest</span>) يقطع التروية عن الدماغ فوراً (تلف عصبي خلال دقائق) ويتطلب <span class="ltr-term">CPR</span> فورياً. أما القصور (<span class="ltr-term">Heart Failure</span>) فيسبب نقص النتاج القلبي، ضيق التنفس، احتقان الرئة أو وذمة الأطراف؛ يراقب الممرض النبض، الضغط، التشبع، وحصيلة البول.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organ 2: Lungs -->
+        <div class="accordion-item searchable-item bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-open="false">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center font-bold text-sm shrink-0">02</span>
+              <div>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">الرئتان <span class="text-brand-700 font-semibold ltr-term">(The Lungs)</span></span>
+                <p class="text-xs text-slate-500">عضوا التبادل الغازي وتنظيم التوازن الحمضي القاعدي</p>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 border-t border-slate-100 pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">الموقع والمجاورات التشريحية</div>
+                <p class="text-slate-700 leading-relaxed">تشغلان التجويف الصدري حول القلب؛ الرئة اليمنى من 3 فصوص واليسرى من فصين. يحميهما القفص الصدري، يحيط بكل منهما غشاء الجنب (<span class="ltr-term">Pleura</span>)، ويستندان على الحجاب الحاجز الذي يفصل الصدر عن الكبد والمعدة.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">آلية العمل والوظيفة</div>
+                <p class="text-slate-700 leading-relaxed">إدخال الهواء بالشهيق وإخراج <span class="ltr-term">CO₂</span> بالزفير؛ وتتم المبادلة الغازية عبر الانتشار في الحويصلات الهوائية (<span class="ltr-term">Alveoli</span>) المحاطة بالشعيرات الدموية، مما يحافظ على الأكسجة وتوازن حموضة الدم.</p>
+              </div>
+              <div class="md:col-span-2 p-3.5 rounded-xl bg-coral-50/70 border border-coral-200/80">
+                <div class="font-bold text-coral-800 mb-1">ماذا يحدث عند توقفهما أو قصورهما؟</div>
+                <p class="text-slate-800 leading-relaxed">يحدث نقص الأكسجين في الدم (<span class="ltr-term">Hypoxemia</span>) واحتباس <span class="ltr-term">CO₂</span>، مما يسبب تسارع التنفس أو صعوبته، الازرقاق (<span class="ltr-term">Cyanosis</span>)، والاضطراب الذهني. يراقب الممرض معدل التنفس، <span class="ltr-term">SpO₂</span>، أصوات الرئة، ووضعية المريض (مثل <span class="ltr-term">Fowler&#39;s</span>).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organ 3: Brain -->
+        <div class="accordion-item searchable-item bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-open="false">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center font-bold text-sm shrink-0">03</span>
+              <div>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">الدماغ <span class="text-brand-700 font-semibold ltr-term">(The Brain)</span></span>
+                <p class="text-xs text-slate-500">مركز الوعي، الإحساس، الحركة، والوظائف الحيوية اللاإرادية</p>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 border-t border-slate-100 pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">الموقع والمجاورات التشريحية</div>
+                <p class="text-slate-700 leading-relaxed">يستقر داخل تجويف الجمجمة محاطاً بالسحايا (<span class="ltr-term">Meninges</span>) والسائل الدماغي الشوكي (<span class="ltr-term">CSF</span>)، ويتصل أسفله بالحبل الشوكي عبر الثقبة العظمى. تتألف جدران القحف من عظام صلبة تجعل أي تورم داخلي خطيراً.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">آلية العمل والوظيفة</div>
+                <p class="text-slate-700 leading-relaxed">يدير المخ (<span class="ltr-term">Cerebrum</span>) الوعي والتفكير والحركة الإرادية والحواس، وينسق المخيخ (<span class="ltr-term">Cerebellum</span>) التوازن والدقة الحركية، بينما يتحكم جذع الدماغ (<span class="ltr-term">Brainstem</span>) بالتنفس والقلب والضغط واليقظة.</p>
+              </div>
+              <div class="md:col-span-2 p-3.5 rounded-xl bg-coral-50/70 border border-coral-200/80">
+                <div class="font-bold text-coral-800 mb-1">ماذا يحدث عند توقفه أو قصور ترويته؟</div>
+                <p class="text-slate-800 leading-relaxed">نقص التروية يسبب السكتة الدماغية أو فقدان الوعي، وارتفاع الضغط داخل القحف (<span class="ltr-term">ICP</span>) يهدد الجذع الدماغي. يتابع الممرض مستوى الوعي (<span class="ltr-term">GCS</span>)، استجابة الحدقات، قوة الأطراف، ويحمي مجرى الهواء من الانسداد.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organ 4: Liver -->
+        <div class="accordion-item searchable-item bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-open="false">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center font-bold text-sm shrink-0">04</span>
+              <div>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">الكبد <span class="text-brand-700 font-semibold ltr-term">(The Liver)</span></span>
+                <p class="text-xs text-slate-500">الاستقلاب، إزالة السموم، تصنيع البروتينات وعوامل التخثر، والصفراء</p>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 border-t border-slate-100 pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">الموقع والمجاورات التشريحية</div>
+                <p class="text-slate-700 leading-relaxed">يقع في الربع العلوي الأيمن من البطن (<span class="ltr-term">RUQ</span>) أسفل الحجاب الحاجز مباشرة ومحمياً جزئياً بالأضلاع؛ تجاوره المرارة تحته، والمعدة والطحال يساراً، والكلية اليمنى خلفه.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">آلية العمل والوظيفة</div>
+                <p class="text-slate-700 leading-relaxed">يستقلب الكربوهيدرات والدهون والبروتينات، يخزن الجليكوجين والفيتامينات والحديد، يفرز العصارة الصفراوية لهضم الدهون، يصنّع الألبومين وعوامل التخثر، ويستقلب الأدوية والسموم.</p>
+              </div>
+              <div class="md:col-span-2 p-3.5 rounded-xl bg-coral-50/70 border border-coral-200/80">
+                <div class="font-bold text-coral-800 mb-1">ماذا يحدث عند قصوره أو توقف وظائفه؟</div>
+                <p class="text-slate-800 leading-relaxed">يظهر اليرقان (<span class="ltr-term">Jaundice</span>)، سهولة النزيف، الاستسقاء (<span class="ltr-term">Ascites</span>) بسبب نقص الألبومين، والاعتلال الدماغي الكبدي نتيجة تراكم السموم. يراقب الممرض النزيف، الوزن ومحيط البطن، الوعي، والجرعات الدوائية.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organ 5: Kidneys -->
+        <div class="accordion-item searchable-item bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-open="false">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center font-bold text-sm shrink-0">05</span>
+              <div>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">الكليتان <span class="text-brand-700 font-semibold ltr-term">(The Kidneys)</span></span>
+                <p class="text-xs text-slate-500">ترشيح الدم، توازن السوائل والكهارل والضغط، وإفراز الهرمونات</p>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 border-t border-slate-100 pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">الموقع والمجاورات التشريحية</div>
+                <p class="text-slate-700 leading-relaxed">تقعان خلف الغشاء البريتوني (<span class="ltr-term">Retroperitoneal</span>) على جانبي العمود الفقري القطني؛ الكلية اليمنى أخفض قليلاً بسبب الكبد، وتعلو كل كلية غدة كظرية (<span class="ltr-term">Adrenal Gland</span>) وتتصل بالحالبين أسفلها.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">آلية العمل والوظيفة</div>
+                <p class="text-slate-700 leading-relaxed">تقوم النفرونات (<span class="ltr-term">Nephrons</span>) بترشيح الدم وإعادة الامتصاص والإفراز لطرح الفضلات النيتروجينية، وضبط الماء والأملاح والحموضة، وضبط الضغط عبر الرينين، وتحفيز إنتاج الكريات الحمراء عبر الإريثروبويتين.</p>
+              </div>
+              <div class="md:col-span-2 p-3.5 rounded-xl bg-coral-50/70 border border-coral-200/80">
+                <div class="font-bold text-coral-800 mb-1">ماذا يحدث عند قصورهما أو توقفهما؟</div>
+                <p class="text-slate-800 leading-relaxed">يتناقص البول أو ينقطع، وتحتبس السوائل والأملاح والسموم، وقد يرتفع البوتاسيوم مهدداً نظم القلب. يراقب الممرض المدخلات والمخرجات بدقة (خصوصاً إدرار البول <span class="ltr-term">≥ 30 ml/hr</span>)، الوزن اليومي، الضغط، والكهارل.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Organ 6: Stomach & Intestines -->
+        <div class="accordion-item searchable-item bg-white rounded-2xl border border-slate-200/90 shadow-2xs" data-open="false">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-right cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-brand-50 text-brand-700 border border-brand-200 flex items-center justify-center font-bold text-sm shrink-0">06</span>
+              <div>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">المعدة والأمعاء <span class="text-brand-700 font-semibold ltr-term">(Stomach &amp; Intestines)</span></span>
+                <p class="text-xs text-slate-500">الهضم الميكانيكي والكيميائي، امتصاص المغذيات والماء، والإخراج</p>
+              </div>
+            </div>
+            <svg class="accordion-chevron w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-inner px-4 sm:px-5 pb-5 border-t border-slate-100 pt-3.5 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">الموقع والمجاورات التشريحية</div>
+                <p class="text-slate-700 leading-relaxed">تقع المعدة في الربع العلوي الأيسر (<span class="ltr-term">LUQ</span>) أسفل الحجاب الحاجز، ويجاورها الكبد والمرارة يميناً والطحال والبنكرياس خلفاً ويساراً. تليها الأمعاء الدقيقة في وسط البطن ثم القولون المحيط بها.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                <div class="font-bold text-slate-900 mb-1">آلية العمل والوظيفة</div>
+                <p class="text-slate-700 leading-relaxed">تمزج المعدة الطعام وتفرز الحمض والإنزيمات الهاضمة، وتتكفل الأمعاء الدقيقة بامتصاص معظم المغذيات، بينما يمتص القولون الماء والأملاح ويكوّن الفضلات الصلبة للإخراج.</p>
+              </div>
+              <div class="md:col-span-2 p-3.5 rounded-xl bg-coral-50/70 border border-coral-200/80">
+                <div class="font-bold text-coral-800 mb-1">ماذا يحدث عند توقف حركتهما أو انسدادهما؟</div>
+                <p class="text-slate-800 leading-relaxed">يحدث الانتفاخ والغثيان والقيء واضطراب السوائل والكهارل وقد يتطور الأمر إلى انسداد أو التهاب بريتوني. يقيّم الممرض أصوات الأمعاء (<span class="ltr-term">Bowel Sounds</span>)، ليونة البطن، الغازات/الإخراج، والترطيب.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 Blood Groups & Transfusion Protocol -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">فصائل الدم وبروتوكول نقل الدم التمريضي <span class="text-sm font-semibold text-coral-600 ltr-term">(Blood Groups &amp; Transfusion)</span></h3>
+            <p class="text-sm text-slate-600 mt-1">الدقة في المطابقة والمراقبة الدقيقة تمنع التفاعلات الانحلالية والحساسية الخطيرة.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-coral-50 text-coral-700 border border-coral-200">إجراء عالي الخطورة • دقة مطلقة</span>
+        </div>
+
+        <!-- ABO & Rh Compatibility Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-2.5 px-3.5">الفصيلة</th>
+                <th class="py-2.5 px-3.5">مولدات الضد (<span class="ltr-term">Antigens</span>)</th>
+                <th class="py-2.5 px-3.5">الأجسام المضادة (<span class="ltr-term">Antibodies</span>)</th>
+                <th class="py-2.5 px-3.5">الاستقبال الآمن (<span class="ltr-term">RBCs</span>)</th>
+                <th class="py-2.5 px-3.5">التبرع لـ (<span class="ltr-term">RBCs</span>)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900 ltr-term">A</td>
+                <td class="py-2.5 px-3.5 ltr-term">A</td>
+                <td class="py-2.5 px-3.5 ltr-term">Anti-B</td>
+                <td class="py-2.5 px-3.5 ltr-term">A, O</td>
+                <td class="py-2.5 px-3.5 ltr-term">A, AB</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900 ltr-term">B</td>
+                <td class="py-2.5 px-3.5 ltr-term">B</td>
+                <td class="py-2.5 px-3.5 ltr-term">Anti-A</td>
+                <td class="py-2.5 px-3.5 ltr-term">B, O</td>
+                <td class="py-2.5 px-3.5 ltr-term">B, AB</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-brand-800 ltr-term">AB</td>
+                <td class="py-2.5 px-3.5 ltr-term">A &amp; B</td>
+                <td class="py-2.5 px-3.5">لا يوجد</td>
+                <td class="py-2.5 px-3.5">جميع الفصائل (مستقبل عام)</td>
+                <td class="py-2.5 px-3.5 ltr-term">AB فقط</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-coral-700 ltr-term">O</td>
+                <td class="py-2.5 px-3.5">لا يوجد</td>
+                <td class="py-2.5 px-3.5 ltr-term">Anti-A &amp; Anti-B</td>
+                <td class="py-2.5 px-3.5 ltr-term">O فقط</td>
+                <td class="py-2.5 px-3.5">جميع الفصائل (معطٍ عام)</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-brand-50/40">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900 ltr-term">Rh (+ / -)</td>
+                <td class="py-2.5 px-3.5">عامل <span class="ltr-term">D</span> موجود في <span class="ltr-term">Rh+</span></td>
+                <td class="py-2.5 px-3.5">تتكون ضد <span class="ltr-term">Rh+</span> في <span class="ltr-term">Rh-</span> عند التعرض</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term">O-</span> معطٍ عام مطلق</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term">AB+</span> مستقبل عام مطلق</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Before / During / After Transfusion Phases + Interactive Checklist -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2 text-xs sm:text-sm">
+            <h4 class="font-bold text-brand-800">1. قبل النقل (<span class="ltr-term">Pre-Transfusion</span>)</h4>
+            <ul class="space-y-1.5 text-slate-700 list-disc pr-4">
+              <li>التأكد من الأمر الطبي والموافقة المستنيرة (<span class="ltr-term">Consent</span>).</li>
+              <li>مطابقة مزدوجة (<span class="ltr-term">Double Check</span>) لبيانات المريض والسوار وكيس الدم وفصيلته وصلاحيته.</li>
+              <li>استخدام محلول ملحي <span class="ltr-term">0.9% NS</span> فقط وفلتر خاص بالدم، وتسجيل العلامات الحيوية الأساسية.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-coral-200 bg-coral-50/40 p-4 space-y-2 text-xs sm:text-sm">
+            <h4 class="font-bold text-coral-800">2. أثناء النقل (<span class="ltr-term">During Transfusion</span>)</h4>
+            <ul class="space-y-1.5 text-slate-700 list-disc pr-4">
+              <li>البدء بمعدل بطيء جداً خلال أول 15 دقيقة والبقاء لمراقبة المريض عن قرب.</li>
+              <li>مراقبة الحرارة، النبض، التنفس، الضغط، والجلد؛ وإتمام الوحدة خلال الزمن المسموح (غالباً حتى 4 ساعات).</li>
+              <li><strong>عند الاشتباه بتفاعل نقل:</strong> أوقف الدم فوراً، أبقِ الوريد مفتوحاً بمحلول ملحي جديد، أبلغ الطبيب وبنك الدم، واحتفظ بالكيس والأنبوب للفحص.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2 text-xs sm:text-sm" data-checklist-group="anatomy-blood">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-slate-900">3. بعد النقل (<span class="ltr-term">Post-Transfusion</span>)</h4>
+              <span class="checklist-counter text-xs font-bold text-brand-700 ltr-term">0/3</span>
+            </div>
+            <label class="flex items-start gap-2 cursor-pointer p-1 rounded hover:bg-slate-50">
+              <input type="checkbox" class="nurse-check mt-0.5 w-4 h-4 accent-brand-700 rounded cursor-pointer" />
+              <span>قياس وتسجيل العلامات الحيوية النهائية ومقارنتها بالقيم الأساسية.</span>
+            </label>
+            <label class="flex items-start gap-2 cursor-pointer p-1 rounded hover:bg-slate-50">
+              <input type="checkbox" class="nurse-check mt-0.5 w-4 h-4 accent-brand-700 rounded cursor-pointer" />
+              <span>توثيق الوقت والكمية والاستجابة والتخلص الآمن من النفايات الطبية.</span>
+            </label>
+            <label class="flex items-start gap-2 cursor-pointer p-1 rounded hover:bg-slate-50">
+              <input type="checkbox" class="nurse-check mt-0.5 w-4 h-4 accent-brand-700 rounded cursor-pointer" />
+              <span>مراقبة علامات تحسن التروية أو أي أعراض متأخرة وإبلاغ الفريق.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COURSE 3: المصطلحات الطبية -->
+    <!-- =================================================================== -->
+    <section id="course-terminology" data-course-section="terminology" class="searchable-block space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">المساق الثالث • <span class="ltr-term">MEDICAL TERMINOLOGY</span></span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">المصطلحات الطبية</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">آلية التركيب، الجذور الأساسية، السوابق، واللواحق باللاتينية والإنجليزية واللفظ العربي</p>
+      </div>
+
+      <!-- 3.1 Word Construction Mechanism -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">آلية تركيب المصطلح الطبي وتحليله</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          تُبنى معظم المصطلحات الطبية من أجزاء ثابتة ذات أصول لاتينية ويونانية تُستخدم في الإنجليزية الطبية اليومية. لفهم أي مصطلح بسرعة: ابدأ بتفسير <strong>اللاحقة (<span class="ltr-term">Suffix</span>)</strong> أولاً، ثم <strong>السابقة (<span class="ltr-term">Prefix</span>)</strong>، ثم <strong>الجذر (<span class="ltr-term">Root</span>)</strong>.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-brand-50/70 border border-brand-200/80">
+            <div class="font-bold text-brand-800 ltr-term">1. Prefix (السابقة)</div>
+            <p class="text-slate-700 mt-1">تأتي في بداية الكلمة لتحدد الاتجاه، العدد، السرعة، أو النفي/الزيادة (مثل: <span class="ltr-term">brady-</span>، <span class="ltr-term">hyper-</span>).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 ltr-term">2. Word Root (الجذر)</div>
+            <p class="text-slate-700 mt-1">الأساس الذي يدل على العضو أو النسيج أو الجزء التشريحي (مثل: <span class="ltr-term">cardi</span>، <span class="ltr-term">hepat</span>).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-slate-900 ltr-term">3. Combining Vowel</div>
+            <p class="text-slate-700 mt-1">غالباً حرف <span class="ltr-term">o</span> لربط الجذر باللاحقة أو بجذر آخر لتسهيل النطق (مثل: <span class="ltr-term">cardi/o</span>).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-coral-50/70 border border-coral-200/80">
+            <div class="font-bold text-coral-800 ltr-term">4. Suffix (اللاحقة)</div>
+            <p class="text-slate-700 mt-1">تأتي في نهاية الكلمة لتدل على حالة مرضية، إجراء، أو عرض (مثل: <span class="ltr-term">-itis</span>، <span class="ltr-term">-ectomy</span>).</p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-brand-300 font-bold">مثال تطبيقي:</span>
+            <span class="ltr-term font-semibold mx-1">Pericarditis</span> =
+            <span class="ltr-term text-coral-300">Peri-</span> (حول) +
+            <span class="ltr-term text-brand-300">cardi</span> (القلب) +
+            <span class="ltr-term text-amber-300">-itis</span> (التهاب)
+          </div>
+          <span class="font-bold bg-white/10 px-3 py-1 rounded-lg">المعنى: التهاب غشاء التامور المحيط بالقلب</span>
+        </div>
+      </div>
+
+      <!-- 3.2 Filterable Terminology Tables -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">قاموس المقاطع والمصطلحات الطبية اليومية</h3>
+            <p class="text-xs sm:text-sm text-slate-500">تصفية حسب نوع المقطع أو استخدم البحث الفوري في الأعلى</p>
+          </div>
+          <div id="term-category-filters" class="flex items-center gap-1.5 flex-wrap">
+            <button type="button" data-term-filter="all" class="term-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-700 text-white cursor-pointer">الكل</button>
+            <button type="button" data-term-filter="roots" class="term-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">الجذور</button>
+            <button type="button" data-term-filter="prefixes" class="term-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">السوابق</button>
+            <button type="button" data-term-filter="suffixes" class="term-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">اللواحق</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-3.5">النوع</th>
+                <th class="py-3 px-3.5">المقطع (لاتيني / إنجليزي)</th>
+                <th class="py-3 px-3.5">اللفظ بالعربية</th>
+                <th class="py-3 px-3.5">المعنى بالعربية</th>
+                <th class="py-3 px-3.5">مثال شائع ومعناه</th>
+              </tr>
+            </thead>
+            <tbody id="terminology-tbody" class="divide-y divide-slate-200">
+              <!-- Roots -->
+              <tr data-term-type="roots" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-800">جذر</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">cardi/o</td>
+                <td class="py-2.5 px-3.5 font-semibold">كارديو</td>
+                <td class="py-2.5 px-3.5">القلب</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Cardiology</span>: علم أمراض القلب</td>
+              </tr>
+              <tr data-term-type="roots" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-800">جذر</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">hepat/o</td>
+                <td class="py-2.5 px-3.5 font-semibold">هيباتو</td>
+                <td class="py-2.5 px-3.5">الكبد</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Hepatitis</span>: التهاب الكبد</td>
+              </tr>
+              <tr data-term-type="roots" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-800">جذر</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">nephr/o (ren/o)</td>
+                <td class="py-2.5 px-3.5 font-semibold">نيفرو / رينو</td>
+                <td class="py-2.5 px-3.5">الكلية</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Nephritis</span>: التهاب الكلية</td>
+              </tr>
+              <tr data-term-type="roots" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-800">جذر</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">pneumon/o (pulmon/o)</td>
+                <td class="py-2.5 px-3.5 font-semibold">نيومونو / بالمونو</td>
+                <td class="py-2.5 px-3.5">الرئة / الهواء</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Pneumonia</span>: التهاب رئوي</td>
+              </tr>
+              <tr data-term-type="roots" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-800">جذر</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">gastr/o</td>
+                <td class="py-2.5 px-3.5 font-semibold">غاسترو</td>
+                <td class="py-2.5 px-3.5">المعدة</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Gastritis</span>: التهاب المعدة</td>
+              </tr>
+              <tr data-term-type="roots" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-50 text-brand-800">جذر</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">neur/o</td>
+                <td class="py-2.5 px-3.5 font-semibold">نيورو</td>
+                <td class="py-2.5 px-3.5">العصب / الجهاز العصبي</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Neuropathy</span>: اعتلال عصبي</td>
+              </tr>
+
+              <!-- Prefixes -->
+              <tr data-term-type="prefixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-coral-50 text-coral-800">سابقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">hyper-</td>
+                <td class="py-2.5 px-3.5 font-semibold">هايبر</td>
+                <td class="py-2.5 px-3.5">زيادة / ارتفاع مفرط</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Hypertension</span>: ارتفاع ضغط الدم</td>
+              </tr>
+              <tr data-term-type="prefixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-coral-50 text-coral-800">سابقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">hypo-</td>
+                <td class="py-2.5 px-3.5 font-semibold">هايبو</td>
+                <td class="py-2.5 px-3.5">نقص / انخفاض</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Hypoglycemia</span>: انخفاض سكر الدم</td>
+              </tr>
+              <tr data-term-type="prefixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-coral-50 text-coral-800">سابقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">brady-</td>
+                <td class="py-2.5 px-3.5 font-semibold">برادي</td>
+                <td class="py-2.5 px-3.5">بطء</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Bradycardia</span>: بطء نبض القلب</td>
+              </tr>
+              <tr data-term-type="prefixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-coral-50 text-coral-800">سابقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">tachy-</td>
+                <td class="py-2.5 px-3.5 font-semibold">تاكي</td>
+                <td class="py-2.5 px-3.5">تسارع / سرعة</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Tachypnea</span>: تسارع التنفس</td>
+              </tr>
+              <tr data-term-type="prefixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-coral-50 text-coral-800">سابقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">dys-</td>
+                <td class="py-2.5 px-3.5 font-semibold">ديس</td>
+                <td class="py-2.5 px-3.5">صعوبة / ألم / اضطراب</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Dyspnea</span>: صعوبة في التنفس</td>
+              </tr>
+
+              <!-- Suffixes -->
+              <tr data-term-type="suffixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-800">لاحقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">-itis</td>
+                <td class="py-2.5 px-3.5 font-semibold">آيتس</td>
+                <td class="py-2.5 px-3.5">التهاب</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Appendicitis</span>: التهاب الزائدة</td>
+              </tr>
+              <tr data-term-type="suffixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-800">لاحقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">-ectomy</td>
+                <td class="py-2.5 px-3.5 font-semibold">إكتومي</td>
+                <td class="py-2.5 px-3.5">استئصال جراحي</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Cholecystectomy</span>: استئصال المرارة</td>
+              </tr>
+              <tr data-term-type="suffixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-800">لاحقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">-algia</td>
+                <td class="py-2.5 px-3.5 font-semibold">ألجيا</td>
+                <td class="py-2.5 px-3.5">ألم</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Myalgia</span>: ألم عضلي</td>
+              </tr>
+              <tr data-term-type="suffixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-800">لاحقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">-megaly</td>
+                <td class="py-2.5 px-3.5 font-semibold">ميغالي</td>
+                <td class="py-2.5 px-3.5">تضخم</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Hepatomegaly</span>: تضخم الكبد</td>
+              </tr>
+              <tr data-term-type="suffixes" class="term-row hover:bg-slate-50">
+                <td class="py-2.5 px-3.5"><span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-800">لاحقة</span></td>
+                <td class="py-2.5 px-3.5 font-bold ltr-term text-slate-900">-osis</td>
+                <td class="py-2.5 px-3.5 font-semibold">أوسيس</td>
+                <td class="py-2.5 px-3.5">حالة مرضية أو زيادة غير طبيعية</td>
+                <td class="py-2.5 px-3.5"><span class="ltr-term font-semibold">Leukocytosis</span>: ارتفاع الكريات البيضاء</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COURSE 4: علم التغذية والصحة النفسية -->
+    <!-- =================================================================== -->
+    <section id="course-nutrition" data-course-section="nutrition" class="searchable-block space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700">المساق الرابع • <span class="ltr-term">NUTRITION &amp; MENTAL HEALTH</span></span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">علم التغذية والصحة النفسية</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500">الرعاية قبل وبعد الجراحة، العناصر الغذائية وطرق الإعطاء، والدعم النفسي</p>
+      </div>
+
+      <!-- 4.1 Pre & Post-Op Nursing Role (Nutrition + Mental Health) -->
+      <div class="searchable-card grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Pre-Op -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">قبل العملية الجراحية <span class="text-xs font-semibold text-brand-700 ltr-term">(Pre-Operative)</span></h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700">تغذية + طمأنة</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-disc pr-5 leading-relaxed">
+            <li><strong>تقييم الحالة التغذوية:</strong> مراجعة الوزن، التغذية، والألبومين/المغذيات؛ فالحالة التغذوية الجيدة تعزز المناعة وتسرّع التئام الجروح.</li>
+            <li><strong>الصيام الآمن (<span class="ltr-term">NPO</span>):</strong> إرشاد المريض بالالتزام بتعليمات الصيام قبل التخدير بدقة لتقليل خطر القيء والشفط الرئوي (<span class="ltr-term">Aspiration</span>) أثناء التخدير.</li>
+            <li><strong>الصحة النفسية وتخفيف القلق:</strong> الاستماع لمخاوف المريض، تصحيح المفاهيم المغلوطة، شرح خطوات التحضير بلغة هادئة، وإشراك الأسرة لتعزيز الشعور بالأمان والسيطرة.</li>
+          </ul>
+        </div>
+
+        <!-- Post-Op -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold text-slate-900">بعد العملية الجراحية <span class="text-xs font-semibold text-coral-700 ltr-term">(Post-Operative)</span></h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-coral-50 text-coral-700">تدرج + تعافٍ نفسي</span>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 list-disc pr-5 leading-relaxed">
+            <li><strong>إعادة التغذية التدريجية:</strong> البدء بعد السماح الطبي وعودة مؤشرات الأمان (الوعي/البلع وحركة الأمعاء) بالتدرج من السوائل الصافية فالكاملة ثم اللينة ثم العادية الغنية بالبروتين والفيتامينات والمعادن لترميم الأنسجة.</li>
+            <li><strong>مراقبة التحمل:</strong> متابعة الغثيان، القيء، الانتفاخ، أو الألم عند إدخال الطعام وإبلاغ الفريق عند الحاجة.</li>
+            <li><strong>دعم التعافي النفسي:</strong> إدارة الألم بفعالية، تشجيع الحركة المبكرة، دعم استقلالية المريض تدريجياً، وتقديم إرشادات واضحة للتعافي والعودة للحياة اليومية.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 4.2 Essential Nutrients & Sources -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">العناصر الغذائية الأساسية، وظائفها، ومصادر الحصول عليها</h3>
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-right border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="py-3 px-3.5">العنصر الغذائي</th>
+                <th class="py-3 px-3.5">الوظيفة الحيوية والتمريضية</th>
+                <th class="py-3 px-3.5">المصادر الغذائية وكيفية الحصول عليها</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">الكربوهيدرات <span class="ltr-term text-xs text-brand-700">(Carbohydrates)</span></td>
+                <td class="py-2.5 px-3.5 text-slate-700">المصدر الأساسي والسريع للطاقة وتوفير البروتين لعمليات البناء والشفاء.</td>
+                <td class="py-2.5 px-3.5 text-slate-700">الحبوب الكاملة، الخبز، الأرز، البطاطا، الفواكه، والبقوليات ضمن وجبات متوازنة.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">البروتينات <span class="ltr-term text-xs text-brand-700">(Proteins)</span></td>
+                <td class="py-2.5 px-3.5 text-slate-700">بناء وإصلاح الأنسجة، التئام الجروح، ودعم المناعة وتصنيع الأجسام المضادة والإنزيمات.</td>
+                <td class="py-2.5 px-3.5 text-slate-700">اللحوم، الدواجن، الأسماك، البيض، الحليب ومشتقاته، والعدس والحمص والمكسرات.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">الدهون <span class="ltr-term text-xs text-brand-700">(Fats / Lipids)</span></td>
+                <td class="py-2.5 px-3.5 text-slate-700">مصدر مركز للطاقة، عزل حراري، بناء الأغشية الخلوية، وامتصاص الفيتامينات الذائبة في الدهون.</td>
+                <td class="py-2.5 px-3.5 text-slate-700">زيت الزيتون، المكسرات، البذور، الأفوكادو، والأسماك الدهنية باعتدال.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">الفيتامينات <span class="ltr-term text-xs text-brand-700">(Vitamins)</span></td>
+                <td class="py-2.5 px-3.5 text-slate-700">تنظيم التفاعلات الأيضية؛ مثل فيتامين <span class="ltr-term">C</span> للكولاجين والالتئام، و<span class="ltr-term">D</span> للعظام، و<span class="ltr-term">K</span> للتخثر، ومجموعة <span class="ltr-term">B</span> للأعصاب والطاقة.</td>
+                <td class="py-2.5 px-3.5 text-slate-700">الخضروات الورقية، الفواكه والحمضيات، منتجات الألبان، الحبوب، والتعرض الآمن لأشعة الشمس.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">المعادن <span class="ltr-term text-xs text-brand-700">(Minerals)</span></td>
+                <td class="py-2.5 px-3.5 text-slate-700">الحديد لنقل الأكسجين، الكالسيوم للعظام والعضلات والأعصاب، الزنك لالتئام الجروح والمناعة، والصوديوم/البوتاسيوم لتوازن السوائل.</td>
+                <td class="py-2.5 px-3.5 text-slate-700">الأطعمة البحرية، اللحوم والبقوليات، الألبان والورقيات، والمصادر الطبيعية المتنوعة.</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-2.5 px-3.5 font-bold text-slate-900">الماء <span class="ltr-term text-xs text-brand-700">(Water)</span></td>
+                <td class="py-2.5 px-3.5 text-slate-700">وسط التفاعلات الحيوية، نقل المغذيات والفضلات، تنظيم الحرارة، ومنع الجفاف.</td>
+                <td class="py-2.5 px-3.5 text-slate-700">شرب الماء بانتظام طوال اليوم، والسوائل المفيدة والشوربات ما لم يُحدّد الطبيب السوائل.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4.3 Routes of Nutritional Administration -->
+      <div class="searchable-card bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900">طرق إعطاء التغذية العلاجية ودور الممرض <span class="text-sm font-semibold text-brand-700 ltr-term">(Routes of Nutrition)</span></h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+            <div class="font-bold text-brand-800 ltr-term">1. Oral Nutrition (الفموية)</div>
+            <p class="text-slate-700 leading-relaxed">
+              الطريقة المفضلة والطبيعية متى كان المريض واعياً، قادراً على البلع بأمان، وجهازه الهضمي قادراً على الهضم والامتصاص. يراقب الممرض البلع والشهية والتحمل.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+            <div class="font-bold text-brand-800 ltr-term">2. Enteral Nutrition (المعوية عبر الأنابيب)</div>
+            <p class="text-slate-700 leading-relaxed">
+              إعطاء الغذاء عبر أنبوب مثل <span class="ltr-term">NGT</span> أو فغرة معدية/معوية عندما يعمل الجهاز الهضمي ولكن البلع متعذّر. يرفع الممرض رأس السرير، يتأكد من وضع الأنبوب، يحافظ على سالكيته، ويمنع الاستنشاق.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+            <div class="font-bold text-coral-800 ltr-term">3. Parenteral Nutrition (الوريدية TPN / PPN)</div>
+            <p class="text-slate-700 leading-relaxed">
+              إمداد الجسم بالمغذيات وريدياً مباشرة (جزئياً <span class="ltr-term">PPN</span> أو كلياً عبر وريد مركزي <span class="ltr-term">TPN</span>) عند تعذر استخدام السبيل الهضمي. يطبق الممرض تعقيماً صارماً، يراقب السكر والكهارل، ويتجنب الإيقاف المفاجئ.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- INTERACTIVE SELF-CHECK MINI QUIZ -->
+    <!-- =================================================================== -->
+    <section id="self-quiz-section" class="no-print bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold text-coral-700 bg-coral-50 border border-coral-200 px-2.5 py-0.5 rounded-full">اختبار ذاتي سريع</span>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">تحقق من فهمك للمساقات الأربعة</h3>
+        </div>
+        <span id="quiz-score-badge" class="text-xs sm:text-sm font-bold text-brand-800 bg-brand-50 px-3 py-1.5 rounded-xl border border-brand-200">
+          أجب عن الأسئلة لاختبار نفسك
+        </span>
+      </div>
+
+      <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <!-- Populated cleanly via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Subtle Attribution Credit -->
+  <footer class="bg-white border-t border-slate-200 mt-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <div>
+        <span class="font-bold text-slate-900">كلية دبلوم التمريض — المنصة التفاعلية الشاملة</span>
+        <span class="mx-2 text-slate-300">|</span>
+        <span>إعداد وتنفيذ: م. محمد ابو خليل</span>
+      </div>
+      <div class="text-xs text-slate-500">
+        مرجع تعليمي داعم لدراسة الدبلوم • لا يغني عن البروتوكولات السريرية المعتمدة في المؤسسة الصحية
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'nursing_diploma_checks_v1';
+
+      // Quiz questions covering all 4 courses
+      const QUIZ_DATA = [
+        {
+          id: 'q1',
+          course: 'أساسيات التمريض',
+          question: 'في خطوات العملية التمريضية (ADPIE)، ماذا يمثل حرف (E)؟',
+          options: ['تقييم النتائج وتعديل الخطة (Evaluation)', 'تثقيف الأسرة (Education)', 'إدخال البيانات (Entry)'],
+          correctIndex: 0,
+          explanation: 'تُختصر العملية التمريضية في: Assessment, Diagnosis, Planning, Implementation, Evaluation.'
+        },
+        {
+          id: 'q2',
+          course: 'التشريح والدم',
+          question: 'ما المحلول الوريدي الآمن المستخدم لغسل خط نقل الدم ومنع تكسر/تجلط الخلايا؟',
+          options: ['محلول دكستروز 5%', 'محلول ملحي عادي 0.9% (Normal Saline)', 'محلول سكري مركز'],
+          correctIndex: 1,
+          explanation: 'يُستخدم المحلول الملحي 0.9% فقط مع الدم؛ بينما قد يسبب الدكستروز تكتل الخلايا أو انحلالها.'
+        },
+        {
+          id: 'q3',
+          course: 'المصطلحات الطبية',
+          question: 'ما معنى المصطلح الطبي (Bradycardia)؟',
+          options: ['تسارع معدل التنفس', 'التهاب عضلة القلب', 'بطء معدل ضربات القلب'],
+          correctIndex: 2,
+          explanation: 'السابقة (brady-) تعني بطء، والجذر (cardi) يعني القلب.'
+        },
+        {
+          id: 'q4',
+          course: 'التغذية والصحة النفسية',
+          question: 'لماذا يُعد الالتزام بتعليمات الصيام قبل التخدير مهماً؟',
+          options: ['لتقليل خطر القيء والشفط الرئوي أثناء التخدير', 'لزيادة مستوى السكر فوراً', 'لتعويض السوائل الوريدية'],
+          correctIndex: 0,
+          explanation: 'الصيام الآمن يقلل محتويات المعدة ويحمي مجرى الهواء من الشفط الرئوي أثناء التخدير.'
+        }
+      ];
+
+      // Toast helper (replaces alert/confirm)
+      let toastTimeout = null;
+      function showToast(message) {
+        const toast = document.getElementById('status-toast');
+        const msgEl = document.getElementById('status-toast-msg');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = message;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      }
+
+      // 1. Tab Switching
+      const tabButtons = Array.from(document.querySelectorAll('.course-tab'));
+      const courseSections = Array.from(document.querySelectorAll('[data-course-section]'));
+      let activeCourse = 'all';
+
+      function setActiveCourse(courseKey) {
+        activeCourse = courseKey;
+        tabButtons.forEach((btn) => {
+          const isSelected = btn.dataset.course === courseKey;
+          btn.classList.toggle('bg-brand-700', isSelected);
+          btn.classList.toggle('text-white', isSelected);
+          btn.classList.toggle('shadow-xs', isSelected);
+          btn.classList.toggle('bg-slate-100', !isSelected);
+          btn.classList.toggle('text-slate-700', !isSelected);
+        });
+
+        applyFilters();
+        if (courseKey !== 'all') {
+          const target = document.getElementById('course-' + courseKey);
+          if (target) {
+            const y = target.getBoundingClientRect().top + window.scrollY - 125;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+          }
+        }
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setActiveCourse(btn.dataset.course));
+      });
+
+      // 2. Terminology Category Filter + Instant Search
+      const termFilterButtons = Array.from(document.querySelectorAll('.term-filter-btn'));
+      const termRows = Array.from(document.querySelectorAll('.term-row'));
+      let activeTermFilter = 'all';
+
+      termFilterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTermFilter = btn.dataset.termFilter;
+          termFilterButtons.forEach((b) => {
+            const selected = b.dataset.termFilter === activeTermFilter;
+            b.classList.toggle('bg-brand-700', selected);
+            b.classList.toggle('text-white', selected);
+            b.classList.toggle('bg-slate-100', !selected);
+            b.classList.toggle('text-slate-700', !selected);
+          });
+          applyFilters();
+        });
+      });
+
+      const searchInput = document.getElementById('global-search');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const noResultsBox = document.getElementById('no-results-box');
+      const resetSearchBtn = document.getElementById('reset-search-btn');
+
+      function normalizeText(str) {
+        return (str || '').toString().toLowerCase().trim();
+      }
+
+      function applyFilters() {
+        const query = normalizeText(searchInput ? searchInput.value : '');
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle('hidden', query.length === 0);
+        }
+
+        let visibleSectionsCount = 0;
+
+        courseSections.forEach((section) => {
+          const sectionCourse = section.dataset.courseSection;
+          const matchesCourseTab = activeCourse === 'all' || activeCourse === sectionCourse;
+
+          if (!matchesCourseTab) {
+            section.classList.add('hidden');
+            return;
+          }
+
+          let anyCardVisible = false;
+          const cards = Array.from(section.querySelectorAll('.searchable-card'));
+
+          cards.forEach((card) => {
+            // Special handling for accordion items inside a card
+            const accordionItems = Array.from(card.querySelectorAll('.searchable-item'));
+            if (accordionItems.length > 0) {
+              let anyItemMatch = false;
+              accordionItems.forEach((item) => {
+                const match = !query || normalizeText(item.textContent).includes(query);
+                item.classList.toggle('hidden', !match);
+                if (match) {
+                  anyItemMatch = true;
+                  if (query) item.setAttribute('data-open', 'true');
+                }
+              });
+              card.classList.toggle('hidden', !anyItemMatch);
+              if (anyItemMatch) anyCardVisible = true;
+              return;
+            }
+
+            // Special handling for terminology rows inside a card
+            const rows = Array.from(card.querySelectorAll('.term-row'));
+            if (rows.length > 0) {
+              let anyRowMatch = false;
+              rows.forEach((row) => {
+                const typeMatch = activeTermFilter === 'all' || row.dataset.termType === activeTermFilter;
+                const textMatch = !query || normalizeText(row.textContent).includes(query);
+                const showRow = typeMatch && textMatch;
+                row.classList.toggle('hidden', !showRow);
+                if (showRow) anyRowMatch = true;
+              });
+              card.classList.toggle('hidden', !anyRowMatch);
+              if (anyRowMatch) anyCardVisible = true;
+              return;
+            }
+
+            // Standard card
+            const cardMatch = !query || normalizeText(card.textContent).includes(query);
+            card.classList.toggle('hidden', !cardMatch);
+            if (cardMatch) anyCardVisible = true;
+          });
+
+          section.classList.toggle('hidden', !anyCardVisible);
+          if (anyCardVisible) visibleSectionsCount++;
+        });
+
+        if (noResultsBox) {
+          noResultsBox.classList.toggle('hidden', visibleSectionsCount > 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      if (resetSearchBtn) {
+        resetSearchBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          activeTermFilter = 'all';
+          termFilterButtons.forEach((b) => {
+            const selected = b.dataset.termFilter === 'all';
+            b.classList.toggle('bg-brand-700', selected);
+            b.classList.toggle('text-white', selected);
+            b.classList.toggle('bg-slate-100', !selected);
+            b.classList.toggle('text-slate-700', !selected);
+          });
+          setActiveCourse('all');
+        });
+      }
+
+      // 3. Accordion Toggle Logic
+      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          if (!item) return;
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+        });
+      });
+
+      const toggleAllOrgansBtn = document.getElementById('toggle-all-organs');
+      if (toggleAllOrgansBtn) {
+        toggleAllOrgansBtn.addEventListener('click', () => {
+          const items = Array.from(document.querySelectorAll('#organs-accordion .accordion-item'));
+          const shouldOpen = items.some((it) => it.getAttribute('data-open') !== 'true');
+          items.forEach((it) => it.setAttribute('data-open', String(shouldOpen)));
+        });
+      }
+
+      // 4. Interactive Checklists & Progress Tracking
+      const allChecks = Array.from(document.querySelectorAll('.nurse-check'));
+      const groups = Array.from(document.querySelectorAll('[data-checklist-group]'));
+      const progressBar = document.getElementById('overall-progress-bar');
+      const progressLabel = document.getElementById('overall-progress-label');
+      const resetChecksBtn = document.getElementById('btn-reset-checks');
+
+      function updateChecklistProgress() {
+        groups.forEach((group) => {
+          const checks = Array.from(group.querySelectorAll('.nurse-check'));
+          const checkedCount = checks.filter((c) => c.checked).length;
+          const counter = group.querySelector('.checklist-counter');
+          if (counter) {
+            counter.textContent = checkedCount + '/' + checks.length;
+          }
+        });
+
+        const total = allChecks.length;
+        const done = allChecks.filter((c) => c.checked).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        if (progressBar) progressBar.style.width = pct + '%';
+        if (progressLabel) progressLabel.textContent = pct + '%';
+
+        try {
+          const states = allChecks.map((c) => c.checked);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(states));
+        } catch (e) {
+          // Ignore storage quota/restriction errors safely
+        }
+      }
+
+      function restoreChecklistProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const states = JSON.parse(raw);
+          if (Array.isArray(states)) {
+            allChecks.forEach((check, idx) => {
+              if (typeof states[idx] === 'boolean') {
+                check.checked = states[idx];
+              }
+            });
+          }
+        } catch (e) {
+          // Safe fallback
+        }
+      }
+
+      allChecks.forEach((c) => c.addEventListener('change', updateChecklistProgress));
+
+      if (resetChecksBtn) {
+        resetChecksBtn.addEventListener('click', () => {
+          allChecks.forEach((c) => {
+            c.checked = false;
+          });
+          updateChecklistProgress();
+          showToast('تمت إعادة ضبط جميع القوائم التفاعلية.');
+        });
+      }
+
+      // 5. Self-Check Quiz Rendering & Grading
+      const quizContainer = document.getElementById('quiz-container');
+      const quizScoreBadge = document.getElementById('quiz-score-badge');
+      const selectedAnswers = {};
+
+      function renderQuiz() {
+        if (!quizContainer) return;
+        quizContainer.innerHTML = '';
+
+        QUIZ_DATA.forEach((q, qIdx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5';
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between gap-2';
+          header.innerHTML = `
+            <span class="text-xs font-bold text-brand-700">${q.course}</span>
+            <span class="text-xs text-slate-400 ltr-term">#${qIdx + 1}</span>
+          `;
+
+          const title = document.createElement('p');
+          title.className = 'font-bold text-slate-900 leading-snug';
+          title.textContent = q.question;
+
+          const optionsWrap = document.createElement('div');
+          optionsWrap.className = 'space-y-1.5';
+
+          const feedback = document.createElement('div');
+          feedback.className = 'hidden text-xs p-2.5 rounded-xl leading-relaxed';
+
+          q.options.forEach((optText, optIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-right px-3 py-2 rounded-xl border border-slate-200 bg-white hover:border-brand-400 text-slate-700 transition cursor-pointer font-medium';
+            btn.textContent = optText;
+
+            btn.addEventListener('click', () => {
+              selectedAnswers[q.id] = optIdx;
+              const allOptBtns = Array.from(optionsWrap.querySelectorAll('button'));
+              allOptBtns.forEach((b, i) => {
+                b.className = 'w-full text-right px-3 py-2 rounded-xl border text-xs sm:text-sm transition cursor-pointer font-medium ';
+                if (i === q.correctIndex) {
+                  b.className += 'border-brand-600 bg-brand-50 text-brand-900 font-bold';
+                } else if (i === optIdx) {
+                  b.className += 'border-coral-500 bg-coral-50 text-coral-900';
+                } else {
+                  b.className += 'border-slate-200 bg-white text-slate-500';
+                }
+              });
+
+              feedback.classList.remove('hidden');
+              if (optIdx === q.correctIndex) {
+                feedback.className = 'text-xs p-2.5 rounded-xl leading-relaxed bg-brand-50 text-brand-900 border border-brand-200';
+                feedback.textContent = 'إجابة صحيحة! ' + q.explanation;
+              } else {
+                feedback.className = 'text-xs p-2.5 rounded-xl leading-relaxed bg-coral-50 text-coral-900 border border-coral-200';
+                feedback.textContent = 'ليست دقيقة — ' + q.explanation;
+              }
+
+              updateQuizScore();
+            });
+
+            optionsWrap.appendChild(btn);
+          });
+
+          card.appendChild(header);
+          card.appendChild(title);
+          card.appendChild(optionsWrap);
+          card.appendChild(feedback);
+          quizContainer.appendChild(card);
+        });
+      }
+
+      function updateQuizScore() {
+        if (!quizScoreBadge) return;
+        const answeredCount = Object.keys(selectedAnswers).length;
+        let correctCount = 0;
+        QUIZ_DATA.forEach((q) => {
+          if (selectedAnswers[q.id] === q.correctIndex) correctCount++;
+        });
+        quizScoreBadge.textContent = `النتيجة: ${correctCount} من ${QUIZ_DATA.length} (أجبت عن ${answeredCount})`;
+      }
+
+      // Initialize app cleanly
+      restoreChecklistProgress();
+      updateChecklistProgress();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
